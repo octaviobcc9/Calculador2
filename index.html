@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Retro</title>
+    <style>
+        /* Estilo Geral e Fundo */
+        body {
+            background-color: #1a1a2e;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        /* Container da Calculadora */
+        .calculator {
+            background-color: #2e2e3e;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 10px 10px 0px #0f0f1b;
+            border: 4px solid #4e4e6a;
+            width: 100%;
+            max-width: 320px; /* Garante que não fique gigante no PC */
+        }
+
+        /* Visor da Calculadora */
+        #display {
+            width: 100%;
+            height: 60px;
+            background-color: #94af10; /* Cor de LCD antigo */
+            border: 4px inset #5e6d0a;
+            margin-bottom: 20px;
+            text-align: right;
+            padding: 10px;
+            font-size: 2rem;
+            box-sizing: border-box;
+            color: #1a1a1a;
+            overflow: hidden;
+        }
+
+        /* Grid de Botões */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        /* Estilização dos Botões */
+        button {
+            height: 60px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #4e4e6a;
+            color: white;
+            box-shadow: 4px 4px 0px #252535;
+            transition: all 0.1s;
+        }
+
+        button:active {
+            box-shadow: 0px 0px 0px;
+            transform: translate(2px, 2px);
+        }
+
+        /* Cores Específicas */
+        .operator { background-color: #f39c12; color: #fff; }
+        .equal { background-color: #27ae60; grid-column: span 2; }
+        .clear { background-color: #e74c3c; grid-column: span 2; }
+
+        /* Responsividade para telas muito pequenas */
+        @media (max-width: 350px) {
+            .calculator {
+                max-width: 90%;
+                padding: 15px;
+            }
+            button { height: 50px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator">
+    <div id="display">0</div>
+
+    <div class="buttons">
+        <button class="clear" onclick="clearDisplay()">C</button>
+        <button class="operator" onclick="appendToDisplay('/')">/</button>
+        <button class="operator" onclick="appendToDisplay('*')">×</button>
+        
+        <button onclick="appendToDisplay('7')">7</button>
+        <button onclick="appendToDisplay('8')">8</button>
+        <button onclick="appendToDisplay('9')">9</button>
+        <button class="operator" onclick="appendToDisplay('-')">-</button>
+        
+        <button onclick="appendToDisplay('4')">4</button>
+        <button onclick="appendToDisplay('5')">5</button>
+        <button onclick="appendToDisplay('6')">6</button>
+        <button class="operator" onclick="appendToDisplay('+')">+</button>
+        
+        <button onclick="appendToDisplay('1')">1</button>
+        <button onclick="appendToDisplay('2')">2</button>
+        <button onclick="appendToDisplay('3')">3</button>
+        <button onclick="calculate()">=</button>
+        
+        <button onclick="appendToDisplay('0')" style="grid-column: span 2;">0</button>
+        <button onclick="appendToDisplay('.')">.</button>
+    </div>
+</div>
+
+<script>
+    let display = document.getElementById('display');
+    let currentInput = '';
+
+    function appendToDisplay(value) {
+        if (currentInput === '0' && value !== '.') {
+            currentInput = value;
+        } else {
+            currentInput += value;
+        }
+        updateDisplay();
+    }
+
+    function clearDisplay() {
+        currentInput = '0';
+        updateDisplay();
+    }
+
+    function updateDisplay() {
+        display.innerText = currentInput || '0';
+    }
+
+    function calculate() {
+        try {
+            // O eval é usado aqui para fins didáticos e simples. 
+            // Em apps complexos, recomenda-se um parser de matemática.
+            currentInput = eval(currentInput).toString();
+            updateDisplay();
+        } catch (error) {
+            display.innerText = 'Erro';
+            currentInput = '';
+        }
+    }
+</script>
+
+</body>
+</html>
